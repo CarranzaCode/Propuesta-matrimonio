@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carranza | Tienda en Línea</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a9396;
+            --primary-dark: #056063;
+            --accent: #f4a261;
+            --text: #1f2933;
+            --background: #f8f9fb;
+            --white: #ffffff;
+            --muted: #6c7a89;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(10, 147, 150, 0.9), rgba(4, 69, 73, 0.9)), url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=80') center/cover;
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 5%;
+        }
+
+        .navbar__brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .navbar__links {
+            display: flex;
+            gap: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            align-items: center;
+            gap: 2.5rem;
+            padding: 4rem 5% 6rem;
+            flex-grow: 1;
+        }
+
+        .hero__text h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero__text p {
+            font-size: 1.1rem;
+            max-width: 520px;
+            margin-bottom: 2rem;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--accent);
+            color: var(--text);
+            padding: 0.9rem 1.8rem;
+            border-radius: 999px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .hero__stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .hero__stat {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .hero__stat strong {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section__title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: clamp(2rem, 4vw, 2.6rem);
+        }
+
+        .section__subtitle {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 2.5rem;
+            color: var(--muted);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(15, 23, 42, 0.12);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card__image {
+            position: relative;
+        }
+
+        .product-card__image span {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .product-card__content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            flex-grow: 1;
+        }
+
+        .product-card__price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            font-weight: 600;
+        }
+
+        .product-card__price button {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .product-card__price button:hover {
+            background: var(--primary-dark);
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .testimonial-card__author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-card__author img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-card__author span {
+            font-weight: 600;
+        }
+
+        .stats {
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 3rem 4rem;
+            align-items: center;
+        }
+
+        .stats__item strong {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 3.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            align-items: center;
+            box-shadow: 0 30px 60px rgba(15, 23, 42, 0.1);
+        }
+
+        .cta__text h2 {
+            font-size: clamp(2rem, 4vw, 2.6rem);
+            margin-bottom: 1rem;
+        }
+
+        .cta__text p {
+            color: var(--muted);
+        }
+
+        .cta__form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .cta__form input {
+            padding: 0.85rem 1.2rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .cta__form button {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.9rem 1.4rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .cta__form button:hover {
+            background: var(--primary-dark);
+        }
+
+        footer {
+            background: #0b1d29;
+            color: rgba(255, 255, 255, 0.75);
+            padding: 2.5rem 5%;
+        }
+
+        .footer__content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer__brand h3 {
+            color: var(--white);
+            margin-bottom: 0.8rem;
+        }
+
+        .footer__links {
+            list-style: none;
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .footer__bottom {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .navbar__links {
+                display: none;
+            }
+
+            .hero__stats {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cta {
+                padding: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="navbar__brand">Carranza</div>
+            <div class="navbar__links">
+                <a href="#productos">Productos</a>
+                <a href="#beneficios">Beneficios</a>
+                <a href="#testimonios">Testimonios</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+        </nav>
+        <div class="hero">
+            <div class="hero__text">
+                <h1>Productos de calidad que elevan tu estilo de vida</h1>
+                <p>Descubre la selección exclusiva de Carranza: artículos diseñados para inspirar, destacar y acompañar tu día a día con la mejor calidad y diseño mexicano.</p>
+                <a class="button" href="#productos">Explorar catálogo</a>
+                <div class="hero__stats">
+                    <div class="hero__stat">
+                        <strong>+350</strong>
+                        <span>Clientes felices</span>
+                    </div>
+                    <div class="hero__stat">
+                        <strong>50</strong>
+                        <span>Productos disponibles</span>
+                    </div>
+                    <div class="hero__stat">
+                        <strong>24/7</strong>
+                        <span>Atención personalizada</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__visual">
+                <img src="https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=900&q=80" alt="Colección de productos Carranza">
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="beneficios">
+            <h2 class="section__title">¿Por qué elegir Carranza?</h2>
+            <p class="section__subtitle">Una experiencia de compra pensada para ti: envíos rápidos, soporte real y piezas que enamoran a primera vista.</p>
+            <div class="features">
+                <article class="feature-card">
+                    <h3>Calidad Garantizada</h3>
+                    <p>Trabajamos con proveedores certificados para asegurar materiales premium en cada producto.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Pagos Seguros</h3>
+                    <p>Tu información está protegida con los más altos estándares de seguridad y múltiples métodos de pago.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Envío Express</h3>
+                    <p>Recibe tus compras en tiempo récord con seguimiento en tiempo real desde nuestra plataforma.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Atención Personalizada</h3>
+                    <p>Un equipo experto listo para asesorarte antes, durante y después de tu compra.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="productos">
+            <h2 class="section__title">Colecciones destacadas</h2>
+            <p class="section__subtitle">Descubre lo más nuevo de nuestra tienda. Productos diseñados para enamorar a tus clientes y destacar tu estilo.</p>
+            <div class="product-grid">
+                <article class="product-card">
+                    <div class="product-card__image">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=700&q=80" alt="Mochila de cuero">
+                        <span>NUEVO</span>
+                    </div>
+                    <div class="product-card__content">
+                        <h3>Mochila Cuero Urbano</h3>
+                        <p>Diseñada para los días intensos. Espacio amplio, compartimentos inteligentes y estilo inigualable.</p>
+                        <div class="product-card__price">
+                            <span>$1,899 MXN</span>
+                            <button>Agregar</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-card__image">
+                        <img src="https://images.unsplash.com/photo-1512496849407-532ee26fc7d4?auto=format&fit=crop&w=700&q=80" alt="Reloj minimalista">
+                    </div>
+                    <div class="product-card__content">
+                        <h3>Reloj Minimal Carranza</h3>
+                        <p>Estilo y precisión en una pieza versátil, ideal para cada ocasión.</p>
+                        <div class="product-card__price">
+                            <span>$2,499 MXN</span>
+                            <button>Agregar</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-card__image">
+                        <img src="https://images.unsplash.com/photo-1523419409543-0c1df022bdd9?auto=format&fit=crop&w=700&q=80" alt="Sneakers blancos">
+                    </div>
+                    <div class="product-card__content">
+                        <h3>Sneakers Urban Soul</h3>
+                        <p>Comodidad y diseño contemporáneo para los pasos más importantes de tu día.</p>
+                        <div class="product-card__price">
+                            <span>$1,599 MXN</span>
+                            <button>Agregar</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-card__image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80" alt="Auriculares premium">
+                    </div>
+                    <div class="product-card__content">
+                        <h3>Auriculares Eclipse</h3>
+                        <p>Audio de alta fidelidad y cancelación de ruido para tu día a día.</p>
+                        <div class="product-card__price">
+                            <span>$3,299 MXN</span>
+                            <button>Agregar</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <div class="stats">
+                <div class="stats__item">
+                    <strong>98%</strong>
+                    <span>Satisfacción de compra</span>
+                </div>
+                <div class="stats__item">
+                    <strong>72h</strong>
+                    <span>Tiempo promedio de envío</span>
+                </div>
+                <div class="stats__item">
+                    <strong>15</strong>
+                    <span>Ciudades con tienda física</span>
+                </div>
+                <div class="stats__item">
+                    <strong>5⭐</strong>
+                    <span>Calificación promedio</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonios">
+            <h2 class="section__title">Lo que dicen nuestros clientes</h2>
+            <p class="section__subtitle">Historias reales de personas que eligieron Carranza para transformar su estilo de vida.</p>
+            <div class="testimonials">
+                <article class="testimonial-card">
+                    <p>“Cada pedido llega impecable y rápido. Las piezas son únicas, se nota la dedicación en cada detalle.”</p>
+                    <div class="testimonial-card__author">
+                        <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=400&q=80" alt="Cliente contento">
+                        <div>
+                            <span>Mariana López</span>
+                            <small>CDMX</small>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <p>“Carranza se ha convertido en mi tienda favorita. Atención increíble y productos que duran.”</p>
+                    <div class="testimonial-card__author">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=80" alt="Cliente satisfecho">
+                        <div>
+                            <span>Rafael Carrillo</span>
+                            <small>Guadalajara</small>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <p>“La experiencia completa: fácil de comprar, seguimiento al instante y productos espectaculares.”</p>
+                    <div class="testimonial-card__author">
+                        <img src="https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?auto=format&fit=crop&w=400&q=80" alt="Cliente feliz">
+                        <div>
+                            <span>Ana Beltrán</span>
+                            <small>Monterrey</small>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <div class="cta">
+                <div class="cta__text">
+                    <h2>¿Listo para impulsar tu negocio?</h2>
+                    <p>Solicita nuestro catálogo mayorista, crea tu cuenta empresarial o agenda una demo de nuestra plataforma de ventas.</p>
+                </div>
+                <form class="cta__form">
+                    <input type="text" name="nombre" placeholder="Nombre completo" required>
+                    <input type="email" name="correo" placeholder="Correo electrónico" required>
+                    <input type="tel" name="telefono" placeholder="Teléfono">
+                    <button type="submit">Quiero comenzar</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer__content">
+            <div class="footer__brand">
+                <h3>Carranza</h3>
+                <p>Inspiramos cada compra con productos auténticos, sostenibles y llenos de estilo.</p>
+            </div>
+            <div>
+                <h4>Soporte</h4>
+                <ul class="footer__links">
+                    <li><a href="#">Preguntas frecuentes</a></li>
+                    <li><a href="#">Política de envíos</a></li>
+                    <li><a href="#">Devoluciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <ul class="footer__links">
+                    <li><a href="mailto:hola@carranza.mx">hola@carranza.mx</a></li>
+                    <li><a href="tel:+525512345678">+52 55 1234 5678</a></li>
+                    <li><a href="#">WhatsApp</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Síguenos</h4>
+                <ul class="footer__links">
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Pinterest</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bottom">© <span id="year"></span> Carranza. Todos los derechos reservados.</div>
+    </footer>
+
+    <script>
+        const yearSpan = document.getElementById('year');
+        yearSpan.textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
